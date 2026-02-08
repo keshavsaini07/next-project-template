@@ -34,3 +34,16 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+What each one is for (quick reminder)
+
+1. Prettier → formatting
+2. Husky → Git hooks
+3. lint-staged → run tools only on staged files
+
+# Next.js is splitting responsibilities more clearly:
+
+0. Concept: Purpose
+
+1. proxy: Request interception, auth gating, redirects
+2. middleware: (legacy) broad, ambiguous behavior
