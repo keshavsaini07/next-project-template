@@ -1,3 +1,5 @@
+import { toast } from "sonner";
+
 export async function apiFetch<T>(
   url: string,
   options: RequestInit = {},
@@ -12,8 +14,14 @@ export async function apiFetch<T>(
   });
 
   if (!res.ok) {
+    if (res.status === 401) {
+      toast.error("Session expired. Please log in again.");
+    } else {
+      toast.error("Something went wrong");
+    }
     throw new Error("API error");
   }
 
-  return res.json();
+  // ✅ Single, intentional assertion at the network boundary
+  return res.json() as Promise<T>;
 }
