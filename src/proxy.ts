@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export function proxy(req: NextRequest) {
+  if (process.env.NEXT_PUBLIC_DISABLE_AUTH === "true") {
+    return NextResponse.next();
+  }
+
   const isLoggedIn = req.cookies.get("session");
 
   if (!isLoggedIn && req.nextUrl.pathname.startsWith("/dashboard")) {

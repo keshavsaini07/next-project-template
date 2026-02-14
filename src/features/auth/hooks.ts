@@ -3,7 +3,7 @@ import { getMe } from "./api";
 import { User } from "../../types";
 
 export function useSession() {
-  return useQuery({
+  return useQuery<User>({
     queryKey: ["me"],
     queryFn: getMe,
   });
